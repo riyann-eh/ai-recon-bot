@@ -1,0 +1,34 @@
+# Common Ports & What They Mean
+21/tcp - FTP (File Transfer Protocol) - Often misconfigured, may allow anonymous login.
+22/tcp - SSH (Secure Shell) - Secure remote login, check for weak SSH configurations.
+23/tcp - Telnet - Insecure protocol, transmits data in plaintext.
+25/tcp - SMTP - Mail transfer, check open relay vulnerability.
+53/tcp/udp - DNS - Domain resolution service, may leak zone information.
+80/tcp - HTTP - Unencrypted web traffic.
+110/tcp - POP3 - Email retrieval, may leak info.
+139/tcp - NetBIOS - Windows file sharing.
+143/tcp - IMAP - Email protocol.
+389/tcp - LDAP - Directory services, common target for enumeration.
+443/tcp - HTTPS - Encrypted web traffic.
+445/tcp - SMB - Windows file sharing, historically vulnerable (EternalBlue).
+465/tcp - SMTPS - Secure SMTP.
+587/tcp - SMTP Submission.
+631/tcp - CUPS printing service.
+993/tcp - IMAPS - Secure IMAP.
+995/tcp - POP3S - Secure POP3.
+1433/tcp - MSSQL Database.
+1521/tcp - Oracle DB.
+2049/tcp - NFS.
+2082/tcp - cPanel frontend.
+2083/tcp - cPanel secure.
+2375/tcp - Docker API (unauth = HUGE risk).
+3306/tcp - MySQL Database.
+3389/tcp - RDP (Remote Desktop).
+5432/tcp - PostgreSQL DB.
+5672/tcp - RabbitMQ.
+5900/tcp - VNC (remote desktop).
+6379/tcp - Redis (no auth by default → critical).
+7001/tcp - WebLogic server.
+8080/tcp - Alternative HTTP (tomcat/admin panels).
+9200/tcp - Elasticsearch (if open to internet = critical).
+11211/tcp - Memcached (can be abused for DDoS).

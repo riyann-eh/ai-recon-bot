@@ -1,0 +1,10 @@
+Active Recon:
+ - Nmap port scanning
+ - Service enumeration
+ - DNS queries
+ - WHOIS lookup
+
+Passive Recon:
+ - Subdomain enumeration
+ - Certificate transparency logs
+ - Public data sources

@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+results/
+history/
+trash_bin/
+*.bak
+.DS_Store

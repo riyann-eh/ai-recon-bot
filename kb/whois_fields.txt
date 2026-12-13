@@ -1,0 +1,8 @@
+Registrar
+Creation Date
+Expiry Date
+Updated Date
+Registrant Email
+Registrant Organization
+Domain Status
+Nameservers

@@ -1,0 +1,6 @@
+Common Risks with Subdomains:
+ - Forgotten subdomains running old software.
+ - Staging/test environments exposed.
+ - Open admin panels.
+ - Subdomain takeover due to misconfigured DNS (CNAME → dead service).
+ - Asset sprawl increases attack surface.

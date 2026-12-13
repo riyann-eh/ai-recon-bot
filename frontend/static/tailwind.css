@@ -1,0 +1,106 @@
+/* Minimal hacker theme CSS following your palette */
+:root{
+  --bg-deep: #0A0A0F;
+  --bg-matte: #10121A;
+  --neon-green: #00F6A2;
+  --neon-aqua: #4AF3FF;
+  --button-green: #10B981;
+  --text-white: #F5F5F7;
+  --hint: #8892B0;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  background:linear-gradient(180deg,var(--bg-deep),var(--bg-matte));
+  color:var(--text-white);
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:1100px;
+  margin:28px auto;
+  padding:20px;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.logo{
+  font-family:'JetBrains Mono', monospace;
+  color:var(--neon-aqua);
+  padding:8px 12px;
+  border-radius:8px;
+  background:rgba(74,243,255,0.02);
+  border:1px solid rgba(74,243,255,0.04);
+}
+
+.small{
+  font-size:13px;
+  color:var(--hint);
+}
+
+.muted{
+  color:var(--hint);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:260px 1fr 360px;
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+  border-radius:12px;
+  padding:14px;
+  border:1px solid rgba(74,243,255,0.03);
+  box-shadow:0 6px 30px rgba(2,6,23,0.6);
+}
+
+.input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--bg-matte);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--text-white);
+}
+
+.button{
+  padding:10px 14px;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--button-green),#0ea56a);
+  border:none;
+  color:black;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.terminal{
+  background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.36));
+  border-radius:8px;
+  padding:12px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  color:var(--neon-green);
+  height:220px;
+  overflow:auto;
+  border:1px solid rgba(0,246,162,0.06);
+}
+
+.result-item{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  background:linear-gradient(90deg, rgba(74,243,255,0.02), transparent);
+  border:1px solid rgba(255,255,255,0.02);
+}

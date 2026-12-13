@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="grid">
+
+    <!-- LEFT PANEL — Form -->
+    <aside class="card">
+        <h3>Start a New Scan</h3>
+
+        <form action="/start_scan" method="post">
+
+            <label class="small">Target (domain or IP)</label>
+            <input class="input" name="target" placeholder="example.com" required />
+
+            <label class="small" style="margin-top:8px;">Preset</label>
+            <select name="preset" class="input">
+                <option value="quick">Quick Scan</option>
+                <option value="deep">Deep Scan</option>
+            </select>
+
+            <div style="height:12px"></div>
+            <button class="button" type="submit">Run Scan</button>
+
+        </form>
+    </aside>
+
+    <!-- MIDDLE PANEL — Overview -->
+    <main class="card">
+        <h3>Overview</h3>
+        <p class="small">
+            Run a raw recon scan.
+            After raw files are generated, you can start AI analysis.
+        </p>
+    </main>
+
+    <!-- RIGHT PANEL — Log Placeholder -->
+    <div class="bg-[#0F1117] p-4 rounded-xl shadow-md h-60 overflow-y-auto" id="quickLogBox">
+        <pre class="text-[#00F6A2] text-sm" id="quickLog">Awaiting scan...</pre>
+    </div>
+
+    <script>
+        function loadQuickLog() {
+            // Read the target from the input field
+            const target = document.querySelector("input[name='target']").value.trim();
+            if (!target) return;
+
+            fetch(`/api/status/${target}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.logs && data.logs.length > 0) {
+                        document.getElementById("quickLog").innerText =
+                            data.logs.join("\n");
+                    }
+                })
+                .catch(err => console.error("Log fetch failed:", err));
+        }
+
+        // Auto-refresh every 2s
+        setInterval(loadQuickLog, 2000);
+    </script>
+
+
+</div>
+
+{% endblock %}

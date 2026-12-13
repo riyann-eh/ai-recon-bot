@@ -1,0 +1,8 @@
+A     - IPv4 address.
+AAAA  - IPv6 address.
+CNAME - Canonical name alias.
+MX    - Mail server.
+NS    - Nameserver.
+TXT   - General text data.
+SOA   - Start of authority.
+PTR   - Reverse DNS.

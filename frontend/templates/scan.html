@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto mt-20 text-center">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-neon mb-4">
+        Raw Recon Scan
+    </h1>
+
+    <!-- Subtext -->
+    <p class="text-gray-400 mb-10">
+        This will run WHOIS, DNS, Subdomain Enum, and Nmap scans for:
+        <span class="text-neon">{{ target }}</span>
+    </p>
+
+    <!-- Start Scan Button -->
+    <form method="POST">
+        <button
+            class="px-8 py-3 bg-neon hover:bg-opacity-80 text-black font-semibold rounded-lg shadow-glow transition">
+            Start Raw Recon Scan
+        </button>
+    </form>
+
+    <!-- Back Home -->
+    <div class="mt-8">
+        <a href="/" class="text-gray-500 hover:text-gray-300 text-sm">
+            ← Change target
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

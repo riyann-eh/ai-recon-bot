@@ -1,0 +1,23 @@
+SSH:
+ - Medium risk if outdated.
+ - Recommend key-based auth.
+
+HTTP:
+ - Medium risk if no HTTPS.
+ - Check for outdated web server.
+
+HTTPS:
+ - Low risk but check certificate details.
+
+FTP:
+ - High risk if anonymous login enabled.
+
+SMB:
+ - Very high risk (EternalBlue).
+ - Must restrict access.
+
+RDP:
+ - Very high risk; brute-force target.
+
+Databases:
+ - Severe risk when open to the internet.

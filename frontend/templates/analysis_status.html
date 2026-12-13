@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto mt-20 text-center">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-aqua mb-4">
+        Analysis Status
+    </h1>
+
+    <p class="text-gray-400 mb-8">
+        Running analysis for:
+        <span class="text-neon">{{ target }}</span>
+    </p>
+
+    <!-- ============================== -->
+    <!-- STATE 1 — NOT STARTED -->
+    <!-- ============================== -->
+    {% if not analysis_started and not analysis_complete %}
+
+        <p class="text-gray-400 mb-6">
+            Scan completed successfully.<br>
+            Click below to begin deep analysis.
+        </p>
+
+        <form method="POST" action="{{ url_for('start_analysis_route', target=target) }}">
+            <button
+                class="px-8 py-3 bg-neon hover:bg-opacity-80 text-black font-semibold rounded-lg shadow-glow transition">
+                Start Analysis
+            </button>
+        </form>
+
+    <!-- ============================== -->
+    <!-- STATE 2 — RUNNING -->
+    <!-- ============================== -->
+    {% elif analysis_started and not analysis_complete %}
+
+        <div class="flex justify-center mb-6">
+            <div class="loader border-aqua"></div>
+        </div>
+
+        <p class="text-gray-500 mb-4">
+            Running:
+            <br>
+            - Risk Report<br>
+            - Correlation Engine<br>
+            - Technology Profile<br>
+            - AI Auto Analysis<br>
+            - HTML & PDF Reports
+        </p>
+
+        <p class="text-gray-400 mb-2">
+            This may take a few minutes…
+        </p>
+
+        <script>
+            setTimeout(() => {
+                window.location.reload();
+            }, 3000);
+        </script>
+
+    <!-- ============================== -->
+    <!-- STATE 3 — COMPLETE -->
+    <!-- ============================== -->
+    {% elif analysis_complete %}
+
+        <p class="text-green-400 font-semibold mb-6">
+            ✓ Analysis complete!
+        </p>
+
+        <!-- View Report -->
+        <a href="/report/{{ target }}"
+           class="px-8 py-3 bg-neon hover:bg-opacity-80 text-black font-semibold rounded-lg shadow-glow transition inline-block">
+            View Report
+        </a>
+
+        <!-- Download PDF -->
+        <a href="/results/{{ target }}/report.pdf"
+           class="ml-4 px-8 py-3 bg-aqua hover:bg-opacity-80 text-black font-semibold rounded-lg shadow-glow transition inline-block">
+            Download PDF
+        </a>
+
+    {% endif %}
+
+
+    <!-- =============================== -->
+    <!-- 🔥 Live Logs Section -->
+    <!-- =============================== -->
+    <h2 class="text-xl font-semibold text-aqua mt-12 mb-3 text-left">
+        Live Logs
+    </h2>
+
+    <div class="bg-black/40 p-4 rounded-xl h-64 overflow-y-auto border border-aqua/20">
+        <pre class="text-green-300 text-sm text-left whitespace-pre-wrap" id="analysisLog">Loading logs…</pre>
+    </div>
+
+    <script>
+        function refreshAnalysisLog() {
+            fetch(`/api/status/{{ target }}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.logs) {
+                        document.getElementById("analysisLog").innerText =
+                            data.logs.join("\n");
+                    }
+                })
+                .catch(err => {
+                    console.log("Log fetch error:", err);
+                });
+        }
+
+        refreshAnalysisLog();
+        setInterval(refreshAnalysisLog, 2000);
+    </script>
+
+
+    <!-- Back Link -->
+    <div class="mt-8">
+        <a href="/" class="text-gray-500 hover:text-gray-300 text-sm">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

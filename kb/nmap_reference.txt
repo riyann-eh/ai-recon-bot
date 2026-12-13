@@ -1,0 +1,14 @@
+Understanding Nmap Output (Basics)
+
+open – Port is accepting connections.
+closed – Port is reachable but no service running.
+filtered – Firewall blocking the probe.
+unfiltered – Packet reached but no info.
+open|filtered – Nmap cannot decide between the two.
+closed|filtered – Mixed response.
+
+Important Nmap Flags:
+-sV : Version detection
+-O  : OS detection
+-A  : Aggressive scan (services + scripts + OS)
+-sC : Default Nmap scripts

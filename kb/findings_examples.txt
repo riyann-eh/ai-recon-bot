@@ -1,0 +1,7 @@
+Examples of Good Security Findings:
+ - Port 22 open → recommend SSH hardening.
+ - Port 445 open → critical risk due to SMB vulnerabilities.
+ - Redis open → full system compromise possibility.
+ - DNS zone transfer allowed → leakage of internal hosts.
+ - Expired HTTPS certificate → MITM attack risk.
+ - WHOIS shows outdated registrar info → potential domain takeover.

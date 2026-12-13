@@ -1,0 +1,53 @@
+# Common Vulnerabilities & Misconfigurations
+FTP:
+ - Anonymous FTP access exposes sensitive files.
+ - Plaintext credentials over network.
+
+SSH:
+ - Weak passwords or outdated versions.
+ - Port 22 brute-forcing.
+
+HTTP:
+ - No HTTPS → MITM attacks.
+ - Directory listing enabled.
+ - Exposed admin panels.
+ - Outdated CMS (WordPress, Joomla, Drupal).
+
+HTTPS:
+ - Weak SSL/TLS ciphers.
+ - Self-signed certificate.
+ - Expired certificate.
+
+SMB:
+ - EternalBlue vulnerability (MS17-010).
+ - Exposed file shares.
+ - Guest login enabled.
+
+RDP:
+ - Weak credentials.
+ - Exposed to the internet.
+ - Known ransomware attack path.
+
+MySQL/PostgreSQL:
+ - Exposed database accessible without firewall.
+ - Default credentials.
+
+Redis:
+ - No authentication.
+ - Full system compromise possible via write-to-cron.
+
+MongoDB:
+ - Open database leak.
+ - Millions of records often exposed.
+
+Docker API:
+ - Remote code execution.
+ - Full root access on host possible.
+
+DNS:
+ - Zone transfer allowed (AXFR).
+ - Misconfigured public records.
+
+WHOIS:
+ - Expired domain.
+ - Domain privacy disabled.
